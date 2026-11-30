@@ -32,7 +32,7 @@ dependencies = [
     "google-cloud-pubsub>=2.44.0",
     "fastapi>=0.162.5",
     "uvicorn>=0.54.0",
-    "httpx>=0.27.0",
+    "httpx>=0.29.0",
     "protobuf>=5.29.3,<7",
     "grpcio-tools>=1.70.0",
     "websockets",
