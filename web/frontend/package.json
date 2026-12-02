@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@angular/build": "^21.2.31",
-    "@angular/cli": "^21.2.31",
+    "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^21.2.26",
     "@ngx-env/builder": "^21.0.1",
     "@types/three": "^0.185.1",
