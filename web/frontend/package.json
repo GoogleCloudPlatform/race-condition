@@ -33,20 +33,20 @@
     "@angular/router": "^21.2.26",
     "ngx-countup": "^21.0.0",
     "ngx-markdown": "^21.1.0",
-    "protobufjs": "^8.7.1",
+    "protobufjs": "^8.8.1",
     "rxjs": "~7.8.0",
-    "socket.io-client": "^4.8.3",
-    "three": "^0.185.1",
-    "tslib": "^2.3.0",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.187.0",
+    "tslib": "^2.9.1",
     "tweakpane": "^4.0.5",
-    "zone.js": "^0.16.2"
+    "zone.js": "^0.16.3"
   },
   "devDependencies": {
     "@angular/build": "^21.2.31",
     "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.26",
     "@ngx-env/builder": "^21.0.1",
-    "@types/three": "^0.185.1",
+    "@types/three": "^0.187.0",
     "typescript": "~5.9.2",
     "vitest": "^4.1.12"
   }
