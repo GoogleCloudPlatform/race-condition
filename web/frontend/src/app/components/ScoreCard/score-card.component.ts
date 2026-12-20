@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Component, effect, inject, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -22,6 +22,7 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   styleUrls: ['./ScoreCard.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="scorecard" [class.simulation]="!this.plan" [class.current]="this.current">
       <div class="preview">
