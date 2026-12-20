@@ -33,7 +33,7 @@ dependencies = [
     "fastapi>=0.167.0",
     "uvicorn>=0.56.0",
     "httpx>=0.29.0",
-    "protobuf>=5.29.3,<7",
+    "protobuf>=7.37.0,<8",
     "grpcio-tools>=1.70.0",
     "websockets",
     "redis>=5.0.0",
