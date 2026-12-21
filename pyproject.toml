@@ -68,6 +68,16 @@ build-backend = "hatchling.build"
 [tool.uv]
 managed = true
 package = true
+# GHSA-7hp6-4w63-5g45 (litellm < 1.100.4): google-cloud-aiplatform[evaluation]
+# 2.7.0 caps litellm < 1.97.0, and aiplatform >= 2.8.0 requires litellm >= 1.106.5,
+# which google-adk[extensions] <= 2.17.1 excludes (< 1.106.3). No released
+# parent pair admits a fixed litellm, so override it within ADK's own bounds.
+# Upper bound < 1.104: litellm >= 1.104 requires filelock < 4, which would roll
+# filelock back below its 4.3.0 security fixes.
+# Remove once a google-adk release lifts its cap and aiplatform >= 2.8 resolves.
+override-dependencies = [
+    "litellm>=1.100.4,<1.104",
+]
 
 [[tool.uv.index]]
 name = "pypi"
