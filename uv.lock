@@ -356,7 +356,7 @@ requires-dist = [
     { name = "anyio", specifier = ">=4.16.0" },
     { name = "asyncpg", specifier = ">=0.32.0" },
     { name = "fastapi", specifier = ">=0.168.3" },
-    { name = "google-adk", extras = ["agent-identity", "eval", "extensions", "mcp"], specifier = ">=2.15.1" },
+    { name = "google-adk", extras = ["agent-identity", "eval", "extensions", "mcp"], specifier = ">=2.17.1" },
     { name = "google-adk-community", specifier = ">=0.5.0" },
     { name = "google-cloud-aiplatform", specifier = ">=2.13.0" },
     { name = "google-cloud-iamconnectorcredentials", specifier = ">=0.1.2" },
@@ -986,7 +986,7 @@ wheels = [
 
 [[package]]
 name = "google-adk"
-version = "2.15.1"
+version = "2.17.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosqlite" },
@@ -1014,9 +1014,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/89/c5/df9b8deab8dfbe9b81d7916e21b0b595baaac38ea203a7a42263794787e2/google_adk-2.15.1.tar.gz", hash = "sha256:526574826e3b0e569f707f0c4f0ace64f5da00952b044f380a12b7f3210ff13d", size = 4572209, upload-time = "2026-11-25T01:45:21.621Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/ff/43e4ab0b740f507d76b48b87959cd7c12d9648b11229323d10ee1339a594/google_adk-2.17.1.tar.gz", hash = "sha256:1876df5b9d355cf6368dddd11ae2f1e39876e256cf276483b5aa10a6d1cae8b1", size = 4691690, upload-time = "2026-12-17T23:28:19.015Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a8/3b/a148a02cfa740664fe66fd06b2829b12dd2f1af18e99ce6793cae1bdcfc8/google_adk-2.15.1-py3-none-any.whl", hash = "sha256:566ed7ed606bda63302b05b070eda1a195add902abe57956265ca11450feaaf3", size = 5303768, upload-time = "2026-11-25T01:45:19.649Z" },
+    { url = "https://files.pythonhosted.org/packages/20/a2/968b797fb82321c098bac5d86ff6eff419dbef9f046530bf126ace0b95c1/google_adk-2.17.1-py3-none-any.whl", hash = "sha256:5c020ff3af8ae0a387794014e6e4683b022c0bfbfd813081dd09ef8c0a802f9f", size = 5435615, upload-time = "2026-12-17T23:28:16.387Z" },
 ]
 
 [package.optional-dependencies]
@@ -1953,16 +1953,18 @@ wheels = [
 
 [[package]]
 name = "k8s-agent-sandbox"
-version = "0.3.10"
+version = "1.0.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "kubernetes" },
+    { name = "prometheus-client" },
     { name = "pydantic" },
     { name = "requests" },
+    { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a8/39/33aaabac58e47edb29488ce24413c29109740903edb10218cc15977f17cc/k8s_agent_sandbox-0.3.10.tar.gz", hash = "sha256:6c2ab22b2af17ff91ec7361452a65ab5163cccbd28e8dc0780fead4d5f8ce4ad", size = 66667, upload-time = "2026-04-08T02:13:29.843Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/1e/e90970c1d83fa0517bd19453fb1ed6f16e40473e2517f57a497c4cc757ce/k8s_agent_sandbox-1.0.15.tar.gz", hash = "sha256:8687cc29bc34a4cd5d9fcea7a7e4aa8057ec207bf6378e5f2eb1f27b5632494b", size = 326268, upload-time = "2026-12-17T19:27:34.965Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/96/579c0e1f56f54cc64a4c4455ecd78f9285d1a823d223e35261bb0c6b1250/k8s_agent_sandbox-0.3.10-py3-none-any.whl", hash = "sha256:a40db010a8f7ae78c043185ee0e501b1cc7c7c890759995aade7f5d3e94c0385", size = 41777, upload-time = "2026-04-08T02:13:28.78Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/bc/a45b162eec6fc5e702d93c975361c7cbd7874b0cb12ff82063e6e4eab767/k8s_agent_sandbox-1.0.15-py3-none-any.whl", hash = "sha256:682839ed8a4dc88b0ce67e063b6818c420a320051a9f7b72426db53dcfe91981", size = 172735, upload-time = "2026-12-17T19:27:33.701Z" },
 ]
 
 [[package]]
@@ -2887,6 +2889,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz", hash = "sha256:7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3", size = 69412, upload-time = "2025-05-15T12:30:07.975Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl", hash = "sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746", size = 20538, upload-time = "2025-05-15T12:30:06.134Z" },
+]
+
+[[package]]
+name = "prometheus-client"
+version = "0.27.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/30/09679b96a81c4a2e908013d5a55fbbcfa053879bc7d921a79242a1fcefa0/prometheus_client-0.27.0.tar.gz", hash = "sha256:31d444c2b0ede36066a749b48b81cd7ef7f9243a0b3a8a13834f1dd51ffb78d0", size = 103828, upload-time = "2026-12-15T21:17:30.356Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/05/34/796475cef46aab6d8090366a4a1518d3c4c4c468eeb1623c080198499603/prometheus_client-0.27.0-py3-none-any.whl", hash = "sha256:1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78", size = 68529, upload-time = "2026-12-15T21:17:29.414Z" },
 ]
 
 [[package]]
