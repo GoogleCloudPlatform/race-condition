@@ -4,7 +4,7 @@
  * Licensed under the Apache License, Version 2.0 (the "License");
  */
 
-import { Component, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MarkdownPipe } from 'ngx-markdown';
 import { A2uiControllerComponent } from '../../../../a2ui/a2-ui-controller.component';
@@ -16,6 +16,7 @@ import type { AgentScreenHost } from '../agent-screen-host.model';
   standalone: true,
   imports: [CommonModule, MarkdownPipe, A2uiControllerComponent],
   templateUrl: './agent-chat-thread.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./agent-chat-thread.component.scss'],
 })
 export class AgentChatThreadComponent {

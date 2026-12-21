@@ -4,7 +4,7 @@
  * Licensed under the Apache License, Version 2.0 (the "License");
  */
 
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import type { AgentScreenHost } from '../agent-screen-host.model';
 import { AgentChatThreadComponent } from '../agent-chat-thread/agent-chat-thread.component';
@@ -15,6 +15,7 @@ import { AgentChatComposerComponent } from '../agent-chat-composer/agent-chat-co
   standalone: true,
   imports: [CommonModule, AgentChatThreadComponent, AgentChatComposerComponent],
   templateUrl: './agent-chat-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./agent-chat-panel.component.scss'],
 })
 export class AgentChatPanelComponent {
