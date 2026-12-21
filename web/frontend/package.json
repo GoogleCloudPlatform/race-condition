@@ -51,6 +51,9 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
+    "@ngx-env/builder": {
+      "glob": "^15.0.9"
+    },
     "ngx-countup": {
       "@angular/common": "$@angular/common",
       "@angular/core": "$@angular/core"
