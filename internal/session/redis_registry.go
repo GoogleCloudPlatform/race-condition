@@ -215,8 +215,7 @@ func (r *RedisSessionRegistry) ListSessions(ctx context.Context) ([]string, erro
 	var sessions []string
 	prefix := r.prefix + ":session:"
 	iter := r.client.Scan(ctx, 0, prefix+"*", 0).Iterator()
-	for iter.Next(ctx) {
-		key := iter.Val()
+	for key := range iter.Vals(ctx) {
 		sid := strings.TrimPrefix(key, prefix)
 		// Skip sub-keys like session:{id}:simulation
 		if strings.Contains(sid, ":") {
@@ -253,8 +252,8 @@ func (r *RedisSessionRegistry) Flush(ctx context.Context) (int, error) {
 
 	// Delete simulation keys
 	simIter := r.client.Scan(ctx, 0, r.prefix+":simulation:*:sessions", 0).Iterator()
-	for simIter.Next(ctx) {
-		r.client.Del(ctx, simIter.Val())
+	for simKey := range simIter.Vals(ctx) {
+		r.client.Del(ctx, simKey)
 	}
 	r.client.Del(ctx, r.activeSimulationsKey())
 
@@ -262,8 +261,7 @@ func (r *RedisSessionRegistry) Flush(ctx context.Context) (int, error) {
 	count := 0
 	prefix := r.prefix + ":session:"
 	iter := r.client.Scan(ctx, 0, prefix+"*", 0).Iterator()
-	for iter.Next(ctx) {
-		key := iter.Val()
+	for key := range iter.Vals(ctx) {
 		if err := r.client.Del(ctx, key).Err(); err != nil {
 			return count, err
 		}
@@ -350,8 +348,7 @@ func (r *RedisSessionRegistry) Reap(ctx context.Context) (int, error) {
 	simPrefixLen := len(r.prefix + ":simulation:")
 	simSuffixLen := len(":sessions")
 	simIter := r.client.Scan(ctx, 0, simPattern, 0).Iterator()
-	for simIter.Next(ctx) {
-		simKey := simIter.Val()
+	for simKey := range simIter.Vals(ctx) {
 		simID := simKey[simPrefixLen : len(simKey)-simSuffixLen]
 
 		// Check each session in the simulation set
