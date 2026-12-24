@@ -1331,7 +1331,10 @@ class AgentGateway {
       event: 'broadcast',
       payload: brBinary,
     });
-    const binary = this.Wrapper.encode(wrapper).finish();
+    // protobufjs types finish() as Uint8Array<ArrayBufferLike>, but its writer
+    // always allocates a plain ArrayBuffer; WebSocket.send rejects
+    // SharedArrayBuffer-backed views under the TypeScript 6 DOM lib.
+    const binary = this.Wrapper.encode(wrapper).finish() as Uint8Array<ArrayBuffer>;
 
     if (this.monitorSocket && this.monitorSocket.readyState === WebSocket.OPEN) {
       simLog.log('send', targetGuids.join(','), `broadcast payload=${JSON.stringify(jsonPayload)}`);

@@ -21,19 +21,19 @@ requires-python = ">=3.13"
 dependencies = [
     "a2a-sdk>=0.3.26,<0.4.0",
     "asyncpg>=0.32.0",
-    "google-adk[agent-identity,eval,extensions,mcp]>=2.15.1",
+    "google-adk[agent-identity,eval,extensions,mcp]>=2.17.1",
     "google-cloud-iamconnectorcredentials>=0.1.2",
-    "google-cloud-secret-manager>=2.32.0",
-    "google-cloud-aiplatform>=1.143.0",
+    "google-cloud-secret-manager>=2.34.0",
+    "google-cloud-aiplatform>=2.13.0",
     "google-adk-community>=0.5.0",
     "google-genai>=1.70.0",
     "pydantic>=2.14.3",
     "python-dotenv>=1.2.4",
-    "google-cloud-pubsub>=2.44.0",
-    "fastapi>=0.162.5",
-    "uvicorn>=0.54.0",
-    "httpx>=0.27.0",
-    "protobuf>=5.29.3,<7",
+    "google-cloud-pubsub>=2.44.1",
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+    "httpx>=0.29.0",
+    "protobuf>=7.37.0,<8",
     "grpcio-tools>=1.70.0",
     "websockets",
     "redis>=5.0.0",
@@ -46,8 +46,8 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=6.0",
-    "diff-cover>=10.4.1",
-    "ruff>=0.17.5",
+    "diff-cover>=12.0.0",
+    "ruff>=0.17.8",
     "honcho>=1.1.0",
     "respx>=0.22.0",
 ]
@@ -68,6 +68,16 @@ build-backend = "hatchling.build"
 [tool.uv]
 managed = true
 package = true
+# GHSA-7hp6-4w63-5g45 (litellm < 1.100.4): google-cloud-aiplatform[evaluation]
+# 2.7.0 caps litellm < 1.97.0, and aiplatform >= 2.8.0 requires litellm >= 1.106.5,
+# which google-adk[extensions] <= 2.17.1 excludes (< 1.106.3). No released
+# parent pair admits a fixed litellm, so override it within ADK's own bounds.
+# Upper bound < 1.104: litellm >= 1.104 requires filelock < 4, which would roll
+# filelock back below its 4.3.0 security fixes.
+# Remove once a google-adk release lifts its cap and aiplatform >= 2.8 resolves.
+override-dependencies = [
+    "litellm>=1.100.4,<1.104",
+]
 
 [[tool.uv.index]]
 name = "pypi"
